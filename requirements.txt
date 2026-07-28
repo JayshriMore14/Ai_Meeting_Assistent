@@ -1,0 +1,21 @@
+streamlit>=1.36
+python-dotenv>=1.0
+pandas>=2.0
+reportlab>=4.0
+
+# LLM providers (install whichever you use — both are supported)
+openai>=1.30
+google-generativeai>=0.7
+
+# --- Local Whisper transcription backend ---------------------------------
+# Only needed if TRANSCRIPTION_BACKEND = "Local Whisper" (the default for
+# running on your own machine). If you're deploying to Streamlit Community
+# Cloud's free tier, comment these two lines out and set
+# TRANSCRIPTION_BACKEND = "OpenAI Whisper API" in secrets.toml instead —
+# it avoids the multi-GB torch/model download and RAM pressure entirely.
+openai-whisper>=20231117
+torch>=2.2
+
+# Note: audio/video extraction uses ffmpeg via subprocess.
+# Local: install ffmpeg separately (macOS: brew install ffmpeg | Ubuntu: apt install ffmpeg)
+# Streamlit Community Cloud: already handled via packages.txt in this repo.

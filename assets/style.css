@@ -1,0 +1,216 @@
+/* ==========================================================================
+   MINUTE — "Studio Console" theme
+   A dark mixing-desk backdrop, brass VU-meter accents, and a warm paper
+   ledger for transcripts — because the app's whole job is "listen, then
+   put it on paper."
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root {
+    --bg: #14161a;
+    --panel: #1b1e25;
+    --panel-border: #2a2e37;
+    --paper: #f6f1e7;
+    --ink: #2b2620;
+    --brass: #c98a3a;
+    --brass-bright: #e0a75e;
+    --teal: #3ea8a4;
+    --text: #eae6df;
+    --muted: #8a8f98;
+    --danger: #d9534f;
+}
+
+/* ---- Global canvas ---- */
+.stApp {
+    background: radial-gradient(ellipse at top left, #191c22 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+}
+
+section[data-testid="stSidebar"] {
+    background: var(--panel);
+    border-right: 1px solid var(--panel-border);
+}
+
+section[data-testid="stSidebar"] * {
+    color: var(--text) !important;
+}
+
+h1, h2, h3, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.02em;
+    color: var(--text);
+}
+
+p, label, span, div {
+    font-family: 'IBM Plex Sans', sans-serif;
+}
+
+/* ---- Brand header ---- */
+.minute-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 4px;
+}
+.minute-logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 700;
+    font-size: 2.1rem;
+    letter-spacing: 0.06em;
+    color: var(--brass-bright);
+}
+.minute-tagline {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+/* ---- Waveform divider: the app's signature element ---- */
+.waveform-divider {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 22px;
+    margin: 10px 0 22px 0;
+    overflow: hidden;
+}
+.waveform-divider span {
+    display: inline-block;
+    width: 3px;
+    background: var(--brass);
+    border-radius: 2px;
+    opacity: 0.85;
+    animation: pulse 1.4s ease-in-out infinite;
+}
+.waveform-divider.idle span {
+    animation: none;
+    opacity: 0.35;
+}
+@keyframes pulse {
+    0%, 100% { transform: scaleY(0.3); }
+    50% { transform: scaleY(1); }
+}
+
+/* ---- Cards / panels ---- */
+.console-panel {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+}
+.console-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* ---- Paper ledger (transcript / summary surfaces) ---- */
+.paper-card {
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 4px;
+    padding: 22px 26px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    background-image: repeating-linear-gradient(
+        180deg, transparent 0 27px, rgba(43,38,32,0.06) 27px 28px
+    );
+}
+.paper-card p, .paper-card li { color: var(--ink); }
+
+.transcript-line {
+    display: flex;
+    gap: 12px;
+    padding: 3px 0;
+    align-items: flex-start;
+    border-bottom: 1px dashed rgba(43,38,32,0.12);
+}
+.transcript-line:last-child { border-bottom: none; }
+.transcript-time {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--brass);
+    font-weight: 600;
+    min-width: 52px;
+    padding-top: 1px;
+}
+.transcript-text {
+    font-size: 0.93rem;
+    line-height: 1.5;
+}
+
+/* ---- Priority / status chips ---- */
+.chip {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 2px 9px;
+    border-radius: 20px;
+    color: white;
+}
+.chip-high   { background: var(--danger); }
+.chip-medium { background: var(--brass); }
+.chip-low    { background: var(--teal); }
+.chip-done   { background: #4a7c59; }
+.chip-open   { background: #55606e; }
+
+/* ---- Buttons ---- */
+.stButton > button, .stDownloadButton > button {
+    background: var(--brass);
+    color: #1a1508;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    border: none;
+    border-radius: 4px;
+    padding: 0.55em 1.4em;
+    transition: all 0.15s ease;
+}
+.stButton > button:hover, .stDownloadButton > button:hover {
+    background: var(--brass-bright);
+    box-shadow: 0 0 0 2px rgba(224,167,94,0.35);
+    color: #1a1508;
+}
+
+/* ---- Tabs styled like console channel selectors ---- */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 4px;
+    border-bottom: 1px solid var(--panel-border);
+}
+.stTabs [data-baseweb="tab"] {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding: 10px 16px;
+    background: transparent;
+}
+.stTabs [aria-selected="true"] {
+    color: var(--brass-bright) !important;
+    border-bottom: 2px solid var(--brass) !important;
+}
+
+/* ---- History list rows ---- */
+.history-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 4px;
+    border-bottom: 1px solid var(--panel-border);
+    font-size: 0.85rem;
+}
+.history-title { color: var(--text); }
+.history-meta { color: var(--muted); font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; }
+
+/* ---- Misc ---- */
+hr { border-color: var(--panel-border); }
+.stAlert { border-radius: 6px; }
